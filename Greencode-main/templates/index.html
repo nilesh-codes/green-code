@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert your Python code to C and see the environmental benefits.">
+    <title>GreenCode Converter</title>
+    <!-- highlight.js for syntax highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <h1><i class="fa-solid fa-leaf" style="color: #4CAF50;"></i> GreenCode Converter</h1>
+        <p>Convert Python to C code and discover your energy savings.</p>
+    </header>
+
+    <div id="alert-box" class="alert hidden">
+        <span id="alert-message"></span>
+        <button onclick="document.getElementById('alert-box').classList.add('hidden')"
+            aria-label="Close Alert">&times;</button>
+    </div>
+
+    <div class="editor-container">
+        <div class="editor-panel">
+            <div class="panel-header">
+                <span><i class="fa-brands fa-python"></i> Python Input</span>
+            </div>
+            <div class="code-wrapper">
+                <textarea id="python-code" spellcheck="false"
+                    placeholder="# Write your Python code here...&#10;def add(a, b):&#10;    return a + b&#10;&#10;x = 5&#10;y = 10&#10;print(add(x, y))"></textarea>
+            </div>
+        </div>
+
+        <div class="editor-panel">
+            <div class="panel-header">
+                <span><i class="fa-solid fa-c"></i> C Output</span>
+            </div>
+            <div class="code-wrapper">
+                <pre><code id="c-code" class="language-c">// C code will appear here...</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button id="convert-btn" onclick="convertCode()">
+            <i class="fa-solid fa-bolt"></i> Convert & Analyze
+        </button>
+    </div>
+
+    <!-- ── Carbon Emission Calculation (GSF) ───────────────────────── -->
+    <div class="dashboard carbon-dashboard hidden" id="carbon-dashboard">
+        <h2><i class="fa-solid fa-smog"></i> Carbon Emission Calculation</h2>
+        <p class="gsf-formula-tag"><span class="formula-badge">C = E × I</span> Green Software Foundation Formula</p>
+
+        <!-- Stat cards -->
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 0 auto 25px auto;">
+            <div class="stat-card carbon-card">
+                <i class="fa-solid fa-fire stat-icon fire-icon"></i>
+                <div class="stat-value" id="carbon-original">-</div>
+                <div class="stat-label">Original Emission</div>
+                <div class="stat-subtext">Python (gCO₂e)</div>
+            </div>
+            <div class="stat-card carbon-card">
+                <i class="fa-solid fa-seedling stat-icon seedling-icon"></i>
+                <div class="stat-value" id="carbon-optimized">-</div>
+                <div class="stat-label">Optimized Emission</div>
+                <div class="stat-subtext">C Code (gCO₂e)</div>
+            </div>
+            <div class="stat-card carbon-card reduction-card">
+                <i class="fa-solid fa-arrow-trend-down stat-icon reduction-icon"></i>
+                <div class="stat-value" id="carbon-reduction">-</div>
+                <div class="stat-label">Emission Reduction</div>
+                <div class="stat-subtext">Percentage saved</div>
+            </div>
+        </div>
+
+        <!-- Step-by-step breakdown -->
+        <div class="carbon-breakdown" id="carbon-breakdown">
+            <h3><i class="fa-solid fa-list-ol"></i> Step-by-Step Breakdown</h3>
+            <div class="breakdown-grid">
+                <div class="breakdown-col">
+                    <div class="breakdown-title original-title"><i class="fa-brands fa-python"></i> Original (Python)</div>
+                    <div class="breakdown-steps" id="breakdown-original">
+                        <div class="step"><span class="step-label">Energy</span><span class="step-value" id="orig-joules">—</span></div>
+                        <div class="step-arrow">→</div>
+                        <div class="step"><span class="step-label">Converted</span><span class="step-value" id="orig-kwh">—</span></div>
+                        <div class="step-arrow">→</div>
+                        <div class="step"><span class="step-label">CO₂</span><span class="step-value" id="orig-co2">—</span></div>
+                    </div>
+                </div>
+                <div class="breakdown-col">
+                    <div class="breakdown-title optimized-title"><i class="fa-solid fa-c"></i> Optimized (C)</div>
+                    <div class="breakdown-steps" id="breakdown-optimized">
+                        <div class="step"><span class="step-label">Energy</span><span class="step-value" id="opt-joules">—</span></div>
+                        <div class="step-arrow">→</div>
+                        <div class="step"><span class="step-label">Converted</span><span class="step-value" id="opt-kwh">—</span></div>
+                        <div class="step-arrow">→</div>
+                        <div class="step"><span class="step-label">CO₂</span><span class="step-value" id="opt-co2">—</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="gsf-explanation">
+            <i class="fa-solid fa-circle-info"></i>
+            CO₂ emissions are calculated using the <strong>Green Software Foundation</strong> formula
+            (<code>C&nbsp;=&nbsp;E&nbsp;×&nbsp;I</code>), where <em>I&nbsp;=&nbsp;400&nbsp;gCO₂e/kWh</em>,
+            ensuring reproducible and standardized results.
+        </p>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
